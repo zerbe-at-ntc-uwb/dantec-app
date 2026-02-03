@@ -1,0 +1,91 @@
+import { is_string, is_number, is_boolean } from '../../utils/type-utils.ts'
+import { TemplateData } from './template-data.ts'
+
+/* Define default props. */
+const default_string_props = {
+  placeholder: "Insert a string."
+}
+
+
+const default_boolean_props = {
+  placeholder: "Insert either \"true\" or \"false\"."
+}
+
+
+const default_integer_props = {
+  placeholder: "Insert an integer."
+}
+
+
+const default_float_props = {
+  placeholder: "Insert a floating-point number."
+}
+
+/* Define default rest. */
+const default_string_rest = {
+  dantecFieldType = "String";
+}
+
+
+const default_boolean_rest = {
+  dantecFieldType = "Boolean";
+}
+
+
+const default_integer_rest = {
+  dantecFieldType = "Integer";
+}
+
+
+const default_float_rest = {
+  dantecFieldType = "Float";
+}
+
+
+export function infer_dantec_field_defaults_using_type(val: string|number|boolean) {
+  /* Basic inference of the field type from the input value that will be
+   * displayed. */
+  if (is_string(val)) {
+    return {props: default_string_props, rest: default_string_rest};
+  }
+  if (Number.isInteger(val)) {
+    return {props: default_integer_props, rest: default_integer_rest};
+  }
+  if (is_number(val)) {
+    return {props: default_float_props, rest: default_float_rest};
+  }
+  if (is_boolean(val)) {
+    return {props: default_boolean_props, rest: default_boolean_rest};
+  }
+  return undefined;
+}
+
+
+export function infer_templated_object_using_types(input: any) : Object {
+  /* Recursively replace the "leaf" nodes with TemplateData nodes describing
+   * properties of the "leaf". */ 
+  if (input === undefined) {
+    return undefined;
+  }
+  if (Array.isArray(input)) {
+    return  _infer_templated_object_using_types_from_array(input);
+  } else if (typeof input === 'object') {
+    return  _infer_templated_object_using_types_from_object(input);
+  }
+  // Primitive --- return TemplateData node.
+  return TemplateData.from(infer_dantec_field_defaults_using_type(input));
+}
+
+
+function _infer_templated_object_using_types_from_array(arr: any[]) : any[] {
+    return arr.reduce((output, element), () => {
+      output.push(infer_templated_onject_using_types(element));
+      return output;
+    }, []);
+}
+
+
+function _infer_templated_object_using_types_from_object(obj: Object) : Object {
+  const output = {};
+  for (const [key, val] of Object.entries
+}

@@ -1,0 +1,59 @@
+@use 'sass:color';
+
+$editor_frame_color: #2a2a36;
+$editor_header_color: #51515c;
+$editor_path_bar_color: #bfbfc9;
+$editor_level_color: #fafaff;
+
+.editor-frame {
+  position: absolute;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  background-color: $editor_frame_color;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  box-shadow: 1px 3px 3px rgba(9, 30, 66, 0.25),0px 0px 1px rgba(9, 30, 66,0.31);
+}
+
+.editor-header {
+  background-color: $editor_header_color;
+  white-space: nowrap;
+  margin-top: 10px;
+  border-radius: 3px;
+  text-align: center;
+  font-size: big;
+  color: white;
+}
+
+.editor-header:hover {
+  background-color : color.adjust($editor_header_color, $lightness: 20%);
+  cursor: grab;
+}
+
+.data-navigator {
+  text-align: left;
+  margin-left: 5%;
+  margin-right: 5%;
+  color: black;
+  border-radius: 3px;
+  overflow: auto;
+}
+
+.path-bar {
+  height: 15;
+  margin-top: 10px;
+  background-color: $editor_path_bar_color;
+  font-size: 12;
+  overflow-x: scroll;
+}
+
+.level-editor {
+  background-color: $editor_level_color;
+  margin-top: 10px;
+  font-size:16;
+  color: black;
+  min-height: 100px;
+  color: black;
+}
