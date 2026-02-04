@@ -70,13 +70,13 @@ export function infer_templated_object_using_types(input: any) : Object {
     return undefined;
   }
   if (Array.isArray(input)) {
-    return arr.reduce((output, element) => {
+    return input.reduce((output, element) => {
       output.push(infer_templated_object_using_types(element));
       return output;
     }, []);
   } else if (typeof input === 'object') {
-    return Object.keys(obj).reduce((output, key) => {
-      output[key] = infer_templated_object_using_types(obj[key]);
+    return Object.keys(input).reduce((output, key) => {
+      output[key] = infer_templated_object_using_types(input[key]);
       return output;
     }, {});
   }
