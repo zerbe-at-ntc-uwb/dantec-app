@@ -21,7 +21,7 @@ describe('infer_templated_object_using_types tests', () => {
                                         new TemplateData(default_float_props, default_float_rest),
                                         new TemplateData(default_boolean_props, default_boolean_rest)];
     for (let i = 0; i < test_values.length; i++) {
-      let msg : string = "with value: " + String(test_values[i]);
+      const msg : string = "with value: " + String(test_values[i]);
       test(msg, () => {
         const test_output = infer_templated_object_using_types(test_values[i]);
         expect(test_output).toBeInstanceOf(TemplateData);
@@ -52,7 +52,7 @@ describe('infer_templated_object_using_types tests', () => {
   });
 
   describe('Values of object with only primitive values are replaced by analogous object with TemplateData nodes', () => {
-    const test_obj: Object = {int: 1,
+    const test_obj: object = {int: 1,
                               str: "string",
                               real: 3.14,
                               bool: false};
@@ -62,10 +62,10 @@ describe('infer_templated_object_using_types tests', () => {
                          bool: new TemplateData(default_boolean_props, default_boolean_rest)};
     const test_output = infer_templated_object_using_types(test_obj);
     test("Output has same keys as input", () => {
-      for (let key of Object.keys(test_output)) {
+      for (const key of Object.keys(test_output)) {
         expect(Object.keys(test_obj).includes(key)).toBe(true);
       }
-      for (let key of Object.keys(test_obj)) {
+      for (const key of Object.keys(test_obj)) {
         expect(Object.keys(test_output).includes(key)).toBe(true);
       }
     });

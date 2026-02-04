@@ -1,4 +1,4 @@
-function has_element(x : Object|any[], element : string|number) : boolean {
+function has_element(x : object|any[], element : string|number) : boolean {
   /* Helper function for checking if a given element is either
    * a key of the input object or index of the input array. */
   if (Array.isArray(x)) {

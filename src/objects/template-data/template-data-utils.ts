@@ -45,11 +45,11 @@ function _array_recurse_with_template_data(arr: any[], nestedTemplateData?: any)
   return output;
 }
 
-function _obj_recurse_with_template_data(obj: Object, nestedTemplateData?: any) {
+function _obj_recurse_with_template_data(obj: object, nestedTemplateData?: any) {
   /* Fork handling logic when the input object in with_template_data is an
    * object.*/
   if (typeof nestedTemplateData === "object") {
-    return Object.keys(obj).reduce((output: Object, key: string) => {
+    return Object.keys(obj).reduce((output: object, key: string) => {
       output[key] = with_template_data(obj[key], nestedTemplateData[key]);
       return output;
     }, {});
@@ -57,7 +57,7 @@ function _obj_recurse_with_template_data(obj: Object, nestedTemplateData?: any) 
     if (nestedTemplateData != undefined) {
       console.log("Template data does not have the correct structure.  Using empty template.");
     }
-    return Object.keys(obj).reduce((output: Object, key: string) => {
+    return Object.keys(obj).reduce((output: object, key: string) => {
        output[key] = with_template_data(obj[key], undefined);
        return output;
     }, {});

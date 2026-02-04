@@ -4,9 +4,8 @@ import {DragHandle} from './small-icons.tsx';
 import invariant from 'tiny-invariant';
 import { draggable } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { is_string } from '../../utils/type-utils.ts';
-import { generic_simplify } from '../../utils/simplify.ts';
 import { with_template_data, extract_data, extract_template } from '../../objects/template-data/template-data-utils.ts';
-import { infer_templated_object_using_types } from '../dantec-field/dantec-field-default.ts';
+import { infer_templated_object_using_types } from '../dantec-field/dantec-field-defaults.ts';
 import { DataNavigator } from './data-navigator.tsx';
 import './editor-frame.scss';
 
@@ -23,7 +22,7 @@ export function EditorFrame({initialLocation = {x:10, y:10}}) : React.JSX.Elemen
 
   const [data, setData] = useState({});  // The data we are interested in.
 
-  function load(params : Object|string): void {
+  function load(params : object|string): void {
     /* Instantiation from an object or JSON-formatted string. */
     // Handle potential type conversion
     if (!is_string(params)) {
@@ -46,7 +45,7 @@ export function EditorFrame({initialLocation = {x:10, y:10}}) : React.JSX.Elemen
     }
   }
 
-  function simplify() : Object {
+  function simplify() : object {
     /* Creates an object for persisting.*/
     return {data: extract_data(data), template_data: extract_template(data)};
   }
@@ -79,10 +78,10 @@ export function EditorFrame({initialLocation = {x:10, y:10}}) : React.JSX.Elemen
 
   
 
-  function dynamicStyle(): Object {
+  function dynamicStyle(): object {
     /* Defines how the style of the original object will be redefined
      * dynamically. */
-    let dragging_style = dragging ? {opacity: 0} : {left: location.x, top: location.y};
+    const dragging_style = dragging ? {opacity: 0} : {left: location.x, top: location.y};
     return dragging_style;
   }
 

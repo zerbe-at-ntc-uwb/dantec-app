@@ -3,7 +3,7 @@
 
 export function simplify_generic(input: any) : any {
   /* Recurses through an object and calls simplify if the object has it. */
-  if (typeof input === undefined or input == null) { return undefined; } 
+  if (typeof input === undefined || input == null) { return undefined; } 
   if (Array.isArray(input)) {
     return input.reduce((output, element) => {
       output.push(simplify_generic(element));

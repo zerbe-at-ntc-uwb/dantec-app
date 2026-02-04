@@ -4,7 +4,7 @@ describe('Testing GridLocation class', () => {
 
   describe('Basic initialization works', () => {
     const test_pairs = [[0, 0], [-1, 1], [1, 1], [1, 2], [2, -6]];
-    for (let pair of test_pairs) {
+    for (const pair of test_pairs) {
       const test_loc = new GridLocation(...pair);
       test('with input ' + pair.join(", "), () => {
         expect(test_loc.x).toEqual(pair[0]);
@@ -25,7 +25,7 @@ describe('Testing GridLocation class', () => {
       return decorated_init;
     }
   
-    for (let pair of test_pairs) {
+    for (const pair of test_pairs) {
       test('with input ' + pair.join(", "), () => {
         expect(bad_initialization(...pair)).toThrow(Error);
       });

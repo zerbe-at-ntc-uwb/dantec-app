@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import {GridLocation, isGridLocation, add, subtract} from '../../objects/grid-location.tsx';
+import {GridLocation, add, subtract} from '../../objects/grid-location.ts';
 import invariant from 'tiny-invariant';
 import {EditorFrame } from '../editor_frame/editor-frame.tsx';
 import { dropTargetForElements, monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
@@ -41,7 +41,7 @@ export function Desktop() {
         }
         const initialLoc : GridLocation = source.data.location;
         const setLocation = source.data.setLocation;
-        if (!(isGridLocation(initialLoc)) || typeof setLocation !== 'function') {
+        if (initialLoc.x == undefined || initialLoc.y == undefined || typeof setLocation !== 'function') {
           return;
         }
         const initialCursorPos = new GridLocation(location.initial.input.clientX, location.initial.input.clientY);

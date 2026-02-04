@@ -11,7 +11,7 @@ export function DataNavigator({dataContext}) : React.JSX.Element {
   const name: string = "data-navigator";
   const [pathArr, setPathArr] = useState([]);
 
-  function load(params : Object|string): void {
+  function load(params : object|string): void {
     // First load data.
     dataContext.load(params);
     if (!is_string(params)) {
@@ -25,7 +25,7 @@ export function DataNavigator({dataContext}) : React.JSX.Element {
     }
   }
 
-  function simplify() : Object {
+  function simplify() : object {
     /* Creates an object for persisting.*/
     return {...(dataContext.simplify()), pathArr: pathArr};
   }
@@ -60,7 +60,7 @@ export function DataNavigator({dataContext}) : React.JSX.Element {
     /* Navigates the pointer to the next Object node that is closer to the root
      * node of the tree.*/
     if (pathArr.length == 0) { return; }
-    let newPathArr = pathArr.slice(0, pathArr.length - 1);  // clone most of current pathArr.
+    const newPathArr = pathArr.slice(0, pathArr.length - 1);  // clone most of current pathArr.
     while ((newPathArr.length > 0) && 
            Number.isInteger(newPathArr[newPathArr.length - 1])) {
       // Goes to the next object node.
@@ -78,7 +78,7 @@ export function DataNavigator({dataContext}) : React.JSX.Element {
   return (
     <div className={name}>
       <PathBar navigationContext={navigationContext} />
-      <LevelEditor dataContext={dataContext} navigationContext={navigationContext} />
     </div>
   )
+      // <LevelEditor dataContext={dataContext} navigationContext={navigationContext} />
 }

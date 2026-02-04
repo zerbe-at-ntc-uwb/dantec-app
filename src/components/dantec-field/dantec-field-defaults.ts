@@ -61,7 +61,7 @@ export function infer_dantec_field_defaults_using_type(val: string|number|boolea
 }
 
 
-export function infer_templated_object_using_types(input: any) : Object {
+export function infer_templated_object_using_types(input: any) : object {
   /* Recursively replace the "leaf" nodes with TemplateData nodes describing
    * properties of the "leaf". 
    *

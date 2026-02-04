@@ -34,7 +34,7 @@ function get_node(data: any,
                  ): any {
   /* Dereference a nested object with an array of "keys" or
    * throws an error when de-refencing cannot be done. */
-  for (let element of pathArr) {  //Iterate through the tree nodes.
+  for (const element of pathArr) {  //Iterate through the tree nodes.
     // Check element type and existence.
     if (Array.isArray(data)) {
       if (!Number.isInteger(element) || typeof data[element] === undefined) {
@@ -59,22 +59,22 @@ function set_node(data: any,
    * penultimate key then uses this ultimate key to set
    * the value.
    * Throws an error when de-refencing cannot be done. */
-  let node = get_node(data, pathArr.slice(0, pathArr.length - 1), origPathArray);
+  const node = get_node(data, pathArr.slice(0, pathArr.length - 1), origPathArray);
   // Add template data to the nodes that don't already have them (using
   // defaults introduced by type.
   val = with_template_data(val, infer_templated_object_using_types(val));
   node[pathArr[pathArr.length - 1]] = val;
 }
 
-function partition_elements(obj: Object, reverseSort: boolean = false) {
+function partition_elements(obj: object, reverseSort: boolean = false) {
   /* Goes through the input object an object classifying whether
    * the value for a key is itself an object, array, or field (primitive).
    * and stores the key value pairs in sorted order within the category. */
   const elements = {"objects": [], "arrays": [], "fields": [], "files": []};
   const keys = Object.keys(obj);
   reverseSort ? keys.sort().reverse() : keys.sort();
-  for (let key of keys) {
-    let val = obj[key];
+  for (const key of keys) {
+    const val = obj[key];
     if (typeof val === undefined || val == null) { continue; }
     if (val instanceof LeafWithTemplateData) {
       if (val.data() == undefined) { continue; }
@@ -127,8 +127,8 @@ export function LevelEditor({dataContext, navigationContext}) : React.JSX.Elemen
         if (!is_string(key) || typeof val === undefined || val == null) {
           return;
         }
-        let clonedData = JSON.parse(JSON.stringify(dataContext.data));
-        let clonedVal = JSON.parse(JSON.stringify(val));
+        const clonedData = JSON.parse(JSON.stringify(dataContext.data));
+        const clonedVal = JSON.parse(JSON.stringify(val));
         set_node(clonedData, [...pathArr, key], clonedVal);
         dataContext.setData(clonedData);
       },
@@ -141,7 +141,7 @@ export function LevelEditor({dataContext, navigationContext}) : React.JSX.Elemen
       // Create a confirmation dialog
       // as data will be overwritten.
     }
-    let clonedData = JSON.parse(JSON.stringify(dataContext.data));
+    const clonedData = JSON.parse(JSON.stringify(dataContext.data));
     set_node(clonedData, [...pathArr, key], {});
     dataContext.setData(clonedData);
   }
@@ -152,7 +152,7 @@ export function LevelEditor({dataContext, navigationContext}) : React.JSX.Elemen
       // Create a confirmation dialog
       // as data will be overwritten.
     }
-    let clonedData = JSON.parse(JSON.stringify(dataContext.data));
+    const clonedData = JSON.parse(JSON.stringify(dataContext.data));
     set_node(clonedData, [...pathArr, key], {});
     dataContext.setData(clonedData);
   }

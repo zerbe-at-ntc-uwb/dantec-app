@@ -4,7 +4,7 @@ export class TemplateData {
   /* Class to store props (for visualization) and other
    * programmatic-relevant metadata (rest) for data nodes. */
 
-  constructor(props: Object = {}, rest: Object = {}) {
+  constructor(props: object = {}, rest: object = {}) {
     if (typeof props !== "object" || typeof rest !== "object" ||
         Array.isArray(props) || Array.isArray(rest)) {
       throw Error("TemplateData requires object arguments during initialization.");
@@ -13,7 +13,7 @@ export class TemplateData {
     this.rest = JSON.parse(JSON.stringify(rest));  // Deep clone
   }
 
-  static from(input?: Object|string) {
+  static from(input?: object|string) {
     /* Initialization from an object or string. */
     if (is_string(input)) {
       input = JSON.parse(input);
@@ -21,7 +21,7 @@ export class TemplateData {
     return new TemplateData(input?.props, input?.rest);
   }
 
-  simplify = () : Object => {
+  simplify = () : object => {
     /* Returns a simplified version of the object suitable for persisting. */
     return {props: this.props, rest: this.rest};
   }

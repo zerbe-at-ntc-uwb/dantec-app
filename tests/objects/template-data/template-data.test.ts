@@ -13,7 +13,7 @@ describe('TemplateData initialization tests', () => {
     const test_props = [{"key1": 0, "key2": true}, {"a": "b"}, {"attrname": "attrval", "word": 2}];
     const test_rest = [{"name": "rest", "height": 2}, {"b": "a"}, {"attrname": "emanrtta", "word": 3}];
     for (let i = 0; i < test_props.length; i++) {
-      let test_data: TemplateData = new TemplateData(test_props[i], test_rest[i]);
+      const test_data: TemplateData = new TemplateData(test_props[i], test_rest[i]);
       let msg: string = 'with props: ' + JSON.stringify(test_props[i]);
       msg += " and rest: " + JSON.stringify(test_rest[i]);
       test(msg, () => {
@@ -51,7 +51,7 @@ describe('TemplateData initialization tests', () => {
   });
   
   test('TemplateData from initialization without arguments', () => {
-    let test_data = TemplateData.from();
+    const test_data = TemplateData.from();
     expect(test_data.props).not.toBe(undefined);
     expect(test_data.rest).not.toBe(undefined);
   });
@@ -60,7 +60,7 @@ describe('TemplateData initialization tests', () => {
     const test_props = [{"key1": 0, "key2": true}, {"a": "b"}, {"attrname": "attrval", "word": 2}];
     const test_rest = [{"name": "rest", "height": 2}, {"b": "a"}, {"attrname": "emanrtta", "word": 3}];
     for (let i = 0; i < test_props.length; i++) {
-      let test_data = TemplateData.from({props: test_props[i], rest: test_rest[i]});
+      const test_data = TemplateData.from({props: test_props[i], rest: test_rest[i]});
       let msg: string = 'with props: ' + JSON.stringify(test_props[i]);
       msg += " and rest: " + JSON.stringify(test_rest[i]);
       test(msg, () => {
@@ -75,8 +75,8 @@ describe('TemplateData initialization tests', () => {
   describe('TemplateData from initialization with props only', () => {
     const test_props = [{"key1": 0, "key2": true}, {"a": "b"}, {"attrname": "attrval", "word": 2}];
     for (let i = 0; i < test_props.length; i++) {
-      let test_data = TemplateData.from({props: test_props[i]});
-      let msg: string = 'with props: ' + JSON.stringify(test_props[i]);
+      const test_data = TemplateData.from({props: test_props[i]});
+      const msg: string = 'with props: ' + JSON.stringify(test_props[i]);
       test(msg, () => {
         expect(test_data.props).not.toBe(test_props[i]);
         expect(test_data.props).toEqual(test_props[i]);
@@ -88,8 +88,8 @@ describe('TemplateData initialization tests', () => {
   describe('TemplateData from initialization with rest only', () => {
     const test_rest = [{"name": "rest", "height": 2}, {"b": "a"}, {"attrname": "emanrtta", "word": 3}];
     for (let i = 0; i < test_rest.length; i++) {
-      let test_data = TemplateData.from({rest: test_rest[i]});
-      let msg: string = 'with props: ' + JSON.stringify(test_rest[i]);
+      const test_data = TemplateData.from({rest: test_rest[i]});
+      const msg: string = 'with props: ' + JSON.stringify(test_rest[i]);
       test(msg, () => {
         expect(test_data.props).not.toBe(undefined);
         expect(test_data.rest).not.toBe(test_rest[i]);
@@ -102,14 +102,14 @@ describe('TemplateData initialization tests', () => {
 describe('TemplateData persistance tools tests', () => {
 
   test('Simplify returns object with props and rest', () => {
-    let test_data = TemplateData.from();
+    const test_data = TemplateData.from();
     const simplified_data = test_data.simplify();
     expect("props" in simplified_data).toBe(true);
     expect("rest" in simplified_data).toBe(true);
   });
 
   test('Save returns a string', () => {
-    let test_data = TemplateData.from();
+    const test_data = TemplateData.from();
     const should_be_string = test_data.save();
     expect(is_string(test_data.save())).toBe(true);
   });

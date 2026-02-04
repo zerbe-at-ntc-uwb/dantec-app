@@ -9,7 +9,7 @@ describe('LeafWithTemplateData initialization tests', () => {
                                                       "string",
                                                       3.14,
                                                       false];
-    for (let val of simple_values) {
+    for (const val of simple_values) {
       const test_data = new LeafWithTemplateData(val);
       test("With value = " + String(val), () => {
         expect(test_data.props !== undefined).toBe(true);
@@ -30,7 +30,7 @@ describe('LeafWithTemplateData initialization tests', () => {
     }
 
     for (let i = 0; i < test_data.length; i++) {
-      let msg: string = 'with data: ' + JSON.stringify(test_data[i]);
+      const msg: string = 'with data: ' + JSON.stringify(test_data[i]);
       test(msg, () => {
         expect(bad_init(test_data[i])).toThrow(Error);
       });
@@ -44,7 +44,7 @@ describe('LeafWithTemplateData setter/getter tests', () => {
                                                "string",
                                                3.14,
                                                false];
-    for (let value of values) {
+    for (const value of values) {
       test("with value: " + String(value), () => {
         const test_data = new LeafWithTemplateData(value);
         expect(test_data.data()).toBe(value)
@@ -58,9 +58,9 @@ describe('LeafWithTemplateData setter/getter tests', () => {
                                                3.14,
                                                false];
     const test_data = new LeafWithTemplateData("no");
-    for (let value of values) {
+    for (const value of values) {
       test("with value: " + String(value), () => {
-        let return_val = test_data.data(value);
+        const return_val = test_data.data(value);
         expect(test_data._data).toBe(value);
         expect(return_val).toBe(value);
         expect(test_data.data()).toBe(value)
@@ -73,7 +73,7 @@ describe('LeafWithTemplateData setter/getter tests', () => {
                                                "string",
                                                3.14,
                                                false];
-    for (let value of values) {
+    for (const value of values) {
       test("with value: " + String(value), () => {
         const test_data = new LeafWithTemplateData(value);
         test_data.deleteData();
@@ -87,7 +87,7 @@ describe('LeafWithTemplateData setter/getter tests', () => {
                                                "string",
                                                3.14,
                                                false];
-    for (let value of values) {
+    for (const value of values) {
       test("with value: " + String(value), () => {
         const test_data = new LeafWithTemplateData(value);
         expect(test_data.templateData()).toBeInstanceOf(TemplateData)

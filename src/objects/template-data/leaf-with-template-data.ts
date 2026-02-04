@@ -19,7 +19,7 @@ export class LeafWithTemplateData extends TemplateData {
    * by moving the leaf data into the data attribute.*/
   public _data: string|number|boolean;
 
-  constructor(data_in: string|number|boolean, props: Object =  {}, rest: Object = {}) {
+  constructor(data_in: string|number|boolean, props: object =  {}, rest: object = {}) {
     super(props, rest);
     this.data(data_in);
   }

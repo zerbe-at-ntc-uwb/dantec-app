@@ -62,16 +62,16 @@ describe('with_template_data tests', () => {
   });
 
   describe('Values of object with only primitive values are replaced by analogous object with LeafWithTemplateData nodes', () => {
-    const test_obj: Object = {int: 1,
+    const test_obj: object = {int: 1,
                               str: "string",
                               real: 3.14,
                               bool: false};
     const test_output = with_template_data(test_obj);
     test("Output has same keys as input", () => {
-      for (let key of Object.keys(test_output)) {
+      for (const key of Object.keys(test_output)) {
         expect(Object.keys(test_obj).includes(key)).toBe(true);
       }
-      for (let key of Object.keys(test_obj)) {
+      for (const key of Object.keys(test_obj)) {
         expect(Object.keys(test_output).includes(key)).toBe(true);
       }
     });
